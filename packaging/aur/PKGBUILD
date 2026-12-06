@@ -1,0 +1,47 @@
+# Maintainer: voxvoltera <development@voxvoltera.com>
+pkgname=yadr-git
+pkgver=r0.0000000
+pkgrel=1
+pkgdesc='Yet another DVD ripper: a Python/GTK desktop app with a WebKit interface'
+# Placeholder: replace example.invalid with the real repository URL once it exists.
+url='https://example.invalid/CHANGE-ME/yadr'
+arch=('any')
+license=('MIT')
+depends=(python python-gobject gtk3 webkit2gtk-4.1 ffmpeg mpv libdvdcss udisks2 util-linux xdg-utils)
+optdepends=('zenity: folder picker in --browser mode')
+makedepends=('git')
+provides=('yadr')
+conflicts=('yadr')
+# Placeholder source: replace once the repository exists.
+source=("git+https://example.invalid/CHANGE-ME/yadr.git")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$srcdir/yadr"
+  printf "r%s.%s" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+package() {
+  cd "$srcdir/yadr"
+
+  # Python package tree (no __pycache__: only top-level .py files and ui/ files are copied)
+  install -d -m755 "$pkgdir/usr/lib/yadr/yadr/ui"
+  local f
+  for f in yadr/*.py; do
+    install -m644 "$f" "$pkgdir/usr/lib/yadr/$f"
+  done
+  for f in yadr/ui/*; do
+    install -m644 "$f" "$pkgdir/usr/lib/yadr/$f"
+  done
+
+  # Launcher: must not cd, so it works from any directory
+  install -d -m755 "$pkgdir/usr/bin"
+  cat > "$pkgdir/usr/bin/yadr" <<'LAUNCHER'
+#!/bin/sh
+exec env PYTHONPATH="/usr/lib/yadr${PYTHONPATH:+:$PYTHONPATH}" python3 -m yadr "$@"
+LAUNCHER
+  chmod 755 "$pkgdir/usr/bin/yadr"
+
+  install -Dm644 yadr.desktop "$pkgdir/usr/share/applications/yadr.desktop"
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/yadr-git/LICENSE"
+}

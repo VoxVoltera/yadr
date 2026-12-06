@@ -1,0 +1,5347 @@
+{
+  "id": "e88ff80522ebe132",
+  "label": "Beauty_and_the_Beast",
+  "title": "Beauty and the Beast",
+  "standard": "PAL",
+  "kind": "bonus",
+  "titleCount": 74,
+  "capacitySectors": 4171712,
+  "usedSectors": 3970887,
+  "movie": null,
+  "extras": [
+    {
+      "type": "collection",
+      "title": 3,
+      "defaultName": "Play all",
+      "duration": 3061.6,
+      "chapters": 19,
+      "sizeBytes": 2199611392,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        65.0,
+        153.2,
+        288.2,
+        449.32,
+        610.48,
+        847.6,
+        1148.6,
+        1339.32,
+        1747.8,
+        1903.8,
+        2008.92,
+        2114.44,
+        2185.0,
+        2395.28,
+        2602.28,
+        2788.8,
+        2945.24,
+        3061.12
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          360778,
+          1434627
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ],
+      "parts": [
+        {
+          "type": "item",
+          "title": 5,
+          "defaultName": "Title 5",
+          "duration": 88.68,
+          "chapters": 2,
+          "sizeBytes": 63858688,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            88.2
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              383410,
+              414411
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 6,
+          "defaultName": "Title 6",
+          "duration": 135.48,
+          "chapters": 2,
+          "sizeBytes": 97216512,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            135.0
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              414412,
+              461701
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 7,
+          "defaultName": "Title 7",
+          "duration": 161.6,
+          "chapters": 2,
+          "sizeBytes": 115994624,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            161.12
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              461702,
+              518160
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 8,
+          "defaultName": "Title 8",
+          "duration": 161.64,
+          "chapters": 2,
+          "sizeBytes": 116369408,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            161.16
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              518161,
+              574802
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 9,
+          "defaultName": "Title 9",
+          "duration": 237.6,
+          "chapters": 2,
+          "sizeBytes": 170649600,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            237.12
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              574803,
+              657948
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 10,
+          "defaultName": "Title 10",
+          "duration": 301.48,
+          "chapters": 2,
+          "sizeBytes": 216621056,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            301.0
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              657949,
+              763541
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 11,
+          "defaultName": "Title 11",
+          "duration": 191.2,
+          "chapters": 2,
+          "sizeBytes": 137918464,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            190.72
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              763542,
+              830705
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 12,
+          "defaultName": "Title 12",
+          "duration": 408.96,
+          "chapters": 2,
+          "sizeBytes": 293982208,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            408.48
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              830706,
+              974072
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 13,
+          "defaultName": "Title 13",
+          "duration": 156.48,
+          "chapters": 2,
+          "sizeBytes": 112496640,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            156.0
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              974073,
+              1028823
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 14,
+          "defaultName": "Title 14",
+          "duration": 105.6,
+          "chapters": 2,
+          "sizeBytes": 76034048,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            105.12
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              1028824,
+              1065770
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 15,
+          "defaultName": "Title 15",
+          "duration": 106.0,
+          "chapters": 2,
+          "sizeBytes": 76150784,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            105.52
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              1065771,
+              1102774
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 16,
+          "defaultName": "Title 16",
+          "duration": 71.04,
+          "chapters": 2,
+          "sizeBytes": 50997248,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            70.56
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              1102775,
+              1127496
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 17,
+          "defaultName": "Title 17",
+          "duration": 210.76,
+          "chapters": 2,
+          "sizeBytes": 151339008,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            210.28
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              1127497,
+              1201213
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 18,
+          "defaultName": "Title 18",
+          "duration": 207.48,
+          "chapters": 2,
+          "sizeBytes": 148819968,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            207.0
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              1201214,
+              1273700
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 19,
+          "defaultName": "Title 19",
+          "duration": 187.0,
+          "chapters": 2,
+          "sizeBytes": 134361088,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            186.52
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              1273701,
+              1339127
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "title": 4,
+      "defaultName": "Play all",
+      "duration": 1684.56,
+      "chapters": 12,
+      "sizeBytes": 1210769408,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        82.72,
+        170.92,
+        305.92,
+        467.04,
+        628.2,
+        865.32,
+        1273.8,
+        1379.32,
+        1535.76,
+        1568.2,
+        1684.08
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          383410,
+          657948
+        ],
+        [
+          830706,
+          974072
+        ],
+        [
+          1065771,
+          1102774
+        ],
+        [
+          1339128,
+          1434627
+        ],
+        [
+          1434807,
+          1475413
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ],
+      "parts": [
+        {
+          "type": "item",
+          "title": 5,
+          "defaultName": "Title 5",
+          "duration": 88.68,
+          "chapters": 2,
+          "sizeBytes": 63858688,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            88.2
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              383410,
+              414411
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 6,
+          "defaultName": "Title 6",
+          "duration": 135.48,
+          "chapters": 2,
+          "sizeBytes": 97216512,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            135.0
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              414412,
+              461701
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 7,
+          "defaultName": "Title 7",
+          "duration": 161.6,
+          "chapters": 2,
+          "sizeBytes": 115994624,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            161.12
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              461702,
+              518160
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 8,
+          "defaultName": "Title 8",
+          "duration": 161.64,
+          "chapters": 2,
+          "sizeBytes": 116369408,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            161.16
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              518161,
+              574802
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 9,
+          "defaultName": "Title 9",
+          "duration": 237.6,
+          "chapters": 2,
+          "sizeBytes": 170649600,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            237.12
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              574803,
+              657948
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 12,
+          "defaultName": "Title 12",
+          "duration": 408.96,
+          "chapters": 2,
+          "sizeBytes": 293982208,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            408.48
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              830706,
+              974072
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 15,
+          "defaultName": "Title 15",
+          "duration": 106.0,
+          "chapters": 2,
+          "sizeBytes": 76150784,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            105.52
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              1065771,
+              1102774
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 20,
+      "defaultName": "Title 20",
+      "duration": 171.84,
+      "chapters": 3,
+      "sizeBytes": 123523072,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        37.36,
+        171.36
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1478328,
+          1538462
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 21,
+      "defaultName": "Title 21",
+      "duration": 295.68,
+      "chapters": 3,
+      "sizeBytes": 213428224,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        72.96,
+        295.2
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1538667,
+          1642700
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 22,
+      "defaultName": "Title 22",
+      "duration": 464.16,
+      "chapters": 3,
+      "sizeBytes": 334229504,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        46.52,
+        463.68
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1642908,
+          1805926
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 23,
+      "defaultName": "Title 23",
+      "duration": 417.64,
+      "chapters": 2,
+      "sizeBytes": 300898304,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        417.16
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1659183,
+          1805926
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 24,
+      "defaultName": "Title 24",
+      "duration": 459.48,
+      "chapters": 3,
+      "sizeBytes": 331091968,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        41.84,
+        459.0
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1659183,
+          1805926
+        ],
+        [
+          1806285,
+          1821027
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 25,
+      "defaultName": "Title 25",
+      "duration": 243.08,
+      "chapters": 2,
+      "sizeBytes": 178186240,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        242.6
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1821234,
+          1908059
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": []
+    },
+    {
+      "type": "item",
+      "title": 37,
+      "defaultName": "Title 37",
+      "duration": 295.48,
+      "chapters": 2,
+      "sizeBytes": 212633600,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        295.0
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2019154,
+          2122799
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": []
+    },
+    {
+      "type": "item",
+      "title": 38,
+      "defaultName": "Title 38",
+      "duration": 325.88,
+      "chapters": 3,
+      "sizeBytes": 235200512,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        65.12,
+        325.4
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2123005,
+          2237669
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 39,
+      "defaultName": "Title 39",
+      "duration": 193.88,
+      "chapters": 2,
+      "sizeBytes": 139395072,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        193.4
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2237874,
+          2305758
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 40,
+      "defaultName": "Title 40",
+      "duration": 127.32,
+      "chapters": 3,
+      "sizeBytes": 92454912,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        40.6,
+        126.84
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2305962,
+          2350926
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 41,
+      "defaultName": "Title 41",
+      "duration": 35.64,
+      "chapters": 2,
+      "sizeBytes": 25475072,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        35.16
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2351130,
+          2363389
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 42,
+      "defaultName": "Title 42",
+      "duration": 118.72,
+      "chapters": 2,
+      "sizeBytes": 82595840,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        118.24
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2363593,
+          2403743
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 43,
+      "defaultName": "Title 43",
+      "duration": 154.64,
+      "chapters": 2,
+      "sizeBytes": 111960064,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        154.16
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2403947,
+          2458435
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 44,
+      "defaultName": "Title 44",
+      "duration": 32.4,
+      "chapters": 2,
+      "sizeBytes": 23490560,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        31.92
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2458639,
+          2469929
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 45,
+      "defaultName": "Title 45",
+      "duration": 32.36,
+      "chapters": 2,
+      "sizeBytes": 23506944,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        31.88
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2470133,
+          2481431
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 46,
+      "defaultName": "Title 46",
+      "duration": 32.36,
+      "chapters": 2,
+      "sizeBytes": 23392256,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        31.88
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2481635,
+          2492877
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 47,
+      "defaultName": "Title 47",
+      "duration": 17.36,
+      "chapters": 2,
+      "sizeBytes": 13035520,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        16.88
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2493081,
+          2499266
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 50,
+      "defaultName": "Title 50",
+      "duration": 267.88,
+      "chapters": 3,
+      "sizeBytes": 193689600,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        24.88,
+        267.4
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2521466,
+          2615861
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "title": 53,
+      "defaultName": "Play all",
+      "duration": 867.8,
+      "chapters": 9,
+      "sizeBytes": 626120704,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        87.6,
+        165.12,
+        268.0,
+        395.12,
+        479.2,
+        619.84,
+        760.08,
+        867.32
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2640565,
+          2946108
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ],
+      "parts": [
+        {
+          "type": "item",
+          "title": 54,
+          "defaultName": "Title 54",
+          "duration": 88.08,
+          "chapters": 2,
+          "sizeBytes": 63449088,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            87.6
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              2640565,
+              2671366
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 55,
+          "defaultName": "Title 55",
+          "duration": 78.0,
+          "chapters": 2,
+          "sizeBytes": 56199168,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            77.52
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              2671367,
+              2698628
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 56,
+          "defaultName": "Title 56",
+          "duration": 103.36,
+          "chapters": 2,
+          "sizeBytes": 74889216,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            102.88
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              2698629,
+              2735016
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 57,
+          "defaultName": "Title 57",
+          "duration": 127.6,
+          "chapters": 2,
+          "sizeBytes": 92350464,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            127.12
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              2735017,
+              2779930
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 58,
+          "defaultName": "Title 58",
+          "duration": 84.56,
+          "chapters": 2,
+          "sizeBytes": 61302784,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            84.08
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              2779931,
+              2809684
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 59,
+          "defaultName": "Title 59",
+          "duration": 141.12,
+          "chapters": 2,
+          "sizeBytes": 101713920,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            140.64
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              2809685,
+              2859170
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 60,
+          "defaultName": "Title 60",
+          "duration": 140.72,
+          "chapters": 2,
+          "sizeBytes": 101492736,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            140.24
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              2859171,
+              2908548
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 61,
+      "defaultName": "Title 61",
+      "duration": 122.24,
+      "chapters": 3,
+      "sizeBytes": 88383488,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        23.76,
+        121.76
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2947751,
+          2990727
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "collection",
+      "title": 62,
+      "defaultName": "Play all",
+      "duration": 1434.6,
+      "chapters": 11,
+      "sizeBytes": 1063067648,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        108.36,
+        260.4,
+        469.76,
+        654.24,
+        819.48,
+        974.4,
+        1140.2,
+        1295.48,
+        1433.64,
+        1434.12
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2990763,
+          3509632
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "en",
+          "language": "English",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "en",
+          "language": "English",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "es",
+          "language": "Spanish",
+          "note": null
+        }
+      ],
+      "parts": [
+        {
+          "type": "item",
+          "title": 63,
+          "defaultName": "Title 63",
+          "duration": 108.84,
+          "chapters": 2,
+          "sizeBytes": 78612480,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            108.36
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              2990763,
+              3028968
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 64,
+          "defaultName": "Title 64",
+          "duration": 152.52,
+          "chapters": 2,
+          "sizeBytes": 114169856,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            152.04
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              3028969,
+              3084536
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 65,
+          "defaultName": "Title 65",
+          "duration": 209.84,
+          "chapters": 2,
+          "sizeBytes": 157452288,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            209.36
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              3084537,
+              3161238
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 66,
+          "defaultName": "Title 66",
+          "duration": 184.96,
+          "chapters": 2,
+          "sizeBytes": 137945088,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            184.48
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              3161239,
+              3228415
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 67,
+          "defaultName": "Title 67",
+          "duration": 165.72,
+          "chapters": 2,
+          "sizeBytes": 123463680,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            165.24
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              3228416,
+              3288521
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 68,
+          "defaultName": "Title 68",
+          "duration": 155.4,
+          "chapters": 2,
+          "sizeBytes": 114737152,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            154.92
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              3288522,
+              3344366
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 69,
+          "defaultName": "Title 69",
+          "duration": 166.28,
+          "chapters": 2,
+          "sizeBytes": 123633664,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            165.8
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              3344367,
+              3404555
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        },
+        {
+          "type": "item",
+          "title": 70,
+          "defaultName": "Title 70",
+          "duration": 155.76,
+          "chapters": 2,
+          "sizeBytes": 116142080,
+          "aspect": "4:3",
+          "interactive": false,
+          "exportable": true,
+          "chapterTimes": [
+            0.0,
+            155.28
+          ],
+          "aliases": [],
+          "extents": [
+            [
+              3404556,
+              3461086
+            ]
+          ],
+          "audio": [
+            {
+              "id": "0x80",
+              "lang": "en",
+              "language": "English",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            },
+            {
+              "id": "0x81",
+              "lang": "es",
+              "language": "Spanish",
+              "codec": "AC-3",
+              "channels": 2,
+              "note": null
+            }
+          ],
+          "subs": [
+            {
+              "id": "0x20",
+              "lang": "en",
+              "language": "English",
+              "note": null
+            },
+            {
+              "id": "0x21",
+              "lang": "es",
+              "language": "Spanish",
+              "note": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 74,
+      "defaultName": "Title 74",
+      "duration": 229.84,
+      "chapters": 2,
+      "sizeBytes": 176433152,
+      "aspect": "4:3",
+      "interactive": false,
+      "exportable": true,
+      "chapterTimes": [
+        0.0,
+        229.36
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          3884738,
+          3970707
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "es",
+          "language": "Spanish",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": []
+    }
+  ],
+  "other": [
+    {
+      "type": "item",
+      "title": 1,
+      "defaultName": "Title 1",
+      "duration": 1064.8,
+      "chapters": 39,
+      "sizeBytes": 370530304,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        60.96,
+        97.72,
+        158.2,
+        195.0,
+        255.48,
+        292.28,
+        316.68,
+        323.16,
+        330.96,
+        369.72,
+        402.64,
+        446.6,
+        479.52,
+        523.48,
+        556.4,
+        584.84,
+        617.76,
+        661.72,
+        694.64,
+        738.6,
+        771.52,
+        804.44,
+        805.04,
+        805.64,
+        806.24,
+        806.84,
+        813.32,
+        869.28,
+        913.52,
+        920.0,
+        962.44,
+        1021.04,
+        1021.64,
+        1022.24,
+        1022.72,
+        1029.92,
+        1058.32
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          183,
+          126673
+        ],
+        [
+          126972,
+          170617
+        ],
+        [
+          170623,
+          178364
+        ],
+        [
+          358115,
+          360698
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x82",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x83",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x84",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x85",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x86",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x87",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 2,
+      "defaultName": "Title 2",
+      "duration": 1072.48,
+      "chapters": 39,
+      "sizeBytes": 367837184,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        60.96,
+        97.72,
+        158.2,
+        195.0,
+        255.48,
+        292.56,
+        316.96,
+        322.92,
+        330.72,
+        337.2,
+        375.96,
+        408.88,
+        452.84,
+        485.76,
+        529.72,
+        573.68,
+        602.12,
+        635.04,
+        679.0,
+        711.92,
+        755.88,
+        788.8,
+        821.72,
+        822.32,
+        822.92,
+        823.52,
+        824.12,
+        830.6,
+        886.52,
+        930.76,
+        937.24,
+        978.48,
+        985.6,
+        1012.2,
+        1070.8,
+        1071.4,
+        1072.0
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          178517,
+          314511
+        ],
+        [
+          314810,
+          357953
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x82",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x83",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x84",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x85",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x86",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x87",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 26,
+      "defaultName": "Title 26",
+      "duration": 174.36,
+      "chapters": 42,
+      "sizeBytes": 9457664,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        0.96,
+        1.44,
+        1.92,
+        2.4,
+        2.88,
+        3.36,
+        3.84,
+        4.32,
+        4.8,
+        5.28,
+        5.76,
+        6.24,
+        6.72,
+        7.2,
+        7.68,
+        8.16,
+        8.64,
+        9.12,
+        9.6,
+        10.08,
+        10.56,
+        11.04,
+        11.52,
+        12.0,
+        12.48,
+        12.96,
+        13.44,
+        13.92,
+        14.4,
+        14.88,
+        15.36,
+        15.84,
+        16.32,
+        16.8,
+        49.72,
+        60.24,
+        79.24,
+        96.24,
+        119.12,
+        141.44
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1909346,
+          1912885
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 27,
+      "defaultName": "Title 27",
+      "duration": 180.96,
+      "chapters": 57,
+      "sizeBytes": 10676224,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        0.96,
+        1.44,
+        1.92,
+        2.4,
+        2.88,
+        3.36,
+        3.84,
+        4.32,
+        4.8,
+        5.28,
+        5.76,
+        6.24,
+        6.72,
+        7.2,
+        7.68,
+        8.16,
+        8.64,
+        9.12,
+        9.6,
+        10.08,
+        10.56,
+        11.04,
+        11.52,
+        12.0,
+        12.48,
+        12.96,
+        13.44,
+        13.92,
+        14.4,
+        14.88,
+        15.36,
+        15.84,
+        16.32,
+        16.8,
+        17.28,
+        17.76,
+        18.24,
+        18.72,
+        19.2,
+        19.68,
+        20.16,
+        20.64,
+        21.12,
+        21.6,
+        22.08,
+        22.56,
+        23.04,
+        23.52,
+        56.44,
+        71.04,
+        80.52,
+        92.52,
+        104.28,
+        129.72,
+        148.04
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1914565,
+          1918134
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 28,
+      "defaultName": "Title 28",
+      "duration": 108.48,
+      "chapters": 25,
+      "sizeBytes": 5216256,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        0.96,
+        1.44,
+        1.92,
+        2.4,
+        2.88,
+        3.36,
+        3.84,
+        4.32,
+        4.8,
+        5.28,
+        5.76,
+        6.24,
+        6.72,
+        7.2,
+        7.68,
+        8.16,
+        8.64,
+        9.12,
+        9.6,
+        42.52,
+        51.52,
+        65.12,
+        75.56
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1918754,
+          1920714
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 29,
+      "defaultName": "Title 29",
+      "duration": 144.92,
+      "chapters": 31,
+      "sizeBytes": 7260160,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        0.96,
+        1.44,
+        1.92,
+        2.4,
+        2.88,
+        3.36,
+        3.84,
+        4.32,
+        4.8,
+        5.28,
+        5.76,
+        6.24,
+        6.72,
+        7.2,
+        7.68,
+        8.16,
+        8.64,
+        9.12,
+        9.6,
+        10.08,
+        10.56,
+        11.04,
+        11.52,
+        44.44,
+        55.96,
+        64.44,
+        72.44,
+        94.48,
+        112.0
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1921403,
+          1924288
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 30,
+      "defaultName": "Title 30",
+      "duration": 113.36,
+      "chapters": 25,
+      "sizeBytes": 5560320,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        0.96,
+        1.44,
+        1.92,
+        2.4,
+        2.88,
+        3.36,
+        3.84,
+        4.32,
+        4.8,
+        5.28,
+        5.76,
+        6.24,
+        6.72,
+        7.2,
+        7.68,
+        8.16,
+        8.64,
+        9.12,
+        9.6,
+        42.52,
+        53.28,
+        64.44,
+        80.44
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1924932,
+          1927032
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 31,
+      "defaultName": "Title 31",
+      "duration": 194.16,
+      "chapters": 65,
+      "sizeBytes": 11370496,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        0.96,
+        1.44,
+        1.92,
+        2.4,
+        2.88,
+        3.36,
+        3.84,
+        4.32,
+        4.8,
+        5.28,
+        5.76,
+        6.24,
+        6.72,
+        7.2,
+        7.68,
+        8.16,
+        8.64,
+        9.12,
+        9.6,
+        10.08,
+        10.56,
+        11.04,
+        11.52,
+        12.0,
+        12.48,
+        12.96,
+        13.44,
+        13.92,
+        14.4,
+        14.88,
+        15.36,
+        15.84,
+        16.32,
+        16.8,
+        17.28,
+        17.76,
+        18.24,
+        18.72,
+        19.2,
+        19.68,
+        20.16,
+        20.64,
+        21.12,
+        21.6,
+        22.08,
+        22.56,
+        23.04,
+        23.52,
+        24.0,
+        24.48,
+        24.96,
+        25.44,
+        25.92,
+        26.4,
+        59.32,
+        71.56,
+        85.28,
+        97.8,
+        109.32,
+        123.68,
+        137.2,
+        148.48,
+        161.24
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1928751,
+          1932618
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 32,
+      "defaultName": "Title 32",
+      "duration": 147.08,
+      "chapters": 47,
+      "sizeBytes": 8339456,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        0.96,
+        1.44,
+        1.92,
+        2.4,
+        2.88,
+        3.36,
+        3.84,
+        4.32,
+        4.8,
+        5.28,
+        5.76,
+        6.24,
+        6.72,
+        7.2,
+        7.68,
+        8.16,
+        8.64,
+        9.12,
+        9.6,
+        10.08,
+        10.56,
+        11.04,
+        11.52,
+        12.0,
+        12.48,
+        12.96,
+        13.44,
+        13.92,
+        14.4,
+        14.88,
+        15.36,
+        15.84,
+        16.32,
+        16.8,
+        17.28,
+        17.76,
+        18.24,
+        18.72,
+        19.2,
+        19.68,
+        52.6,
+        65.12,
+        83.12,
+        96.04,
+        114.16
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1933968,
+          1936727
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 33,
+      "defaultName": "Title 33",
+      "duration": 133.24,
+      "chapters": 32,
+      "sizeBytes": 6873088,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        0.96,
+        1.44,
+        1.92,
+        2.4,
+        2.88,
+        3.36,
+        3.84,
+        4.32,
+        4.8,
+        5.28,
+        5.76,
+        6.24,
+        6.72,
+        7.2,
+        7.68,
+        8.16,
+        8.64,
+        9.12,
+        9.6,
+        10.08,
+        10.56,
+        11.04,
+        11.52,
+        12.0,
+        12.48,
+        45.4,
+        56.48,
+        63.48,
+        80.08,
+        100.32
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1937532,
+          1940115
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 34,
+      "defaultName": "Title 34",
+      "duration": 189.32,
+      "chapters": 55,
+      "sizeBytes": 10719232,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        0.96,
+        1.44,
+        1.92,
+        2.4,
+        2.88,
+        3.36,
+        3.84,
+        4.32,
+        4.8,
+        5.28,
+        5.76,
+        6.24,
+        6.72,
+        7.2,
+        7.68,
+        8.16,
+        8.64,
+        9.12,
+        9.6,
+        10.08,
+        10.56,
+        11.04,
+        11.52,
+        12.0,
+        12.48,
+        12.96,
+        13.44,
+        13.92,
+        14.4,
+        14.88,
+        15.36,
+        15.84,
+        16.32,
+        16.8,
+        17.28,
+        17.76,
+        18.24,
+        18.72,
+        19.2,
+        19.68,
+        20.16,
+        20.64,
+        21.12,
+        21.6,
+        22.08,
+        22.56,
+        55.48,
+        73.0,
+        93.64,
+        112.04,
+        128.0,
+        143.52,
+        156.4
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1941570,
+          1945382
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 35,
+      "defaultName": "Title 35",
+      "duration": 375.36,
+      "chapters": 100,
+      "sizeBytes": 76333056,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        9.64,
+        20.12,
+        30.96,
+        41.16,
+        47.52,
+        57.8,
+        68.64,
+        79.48,
+        79.96,
+        80.44,
+        80.92,
+        81.4,
+        81.88,
+        82.36,
+        82.84,
+        83.32,
+        83.8,
+        84.28,
+        84.76,
+        85.24,
+        85.72,
+        86.2,
+        86.68,
+        87.16,
+        87.64,
+        88.12,
+        88.6,
+        89.08,
+        89.56,
+        90.04,
+        90.52,
+        91.0,
+        91.48,
+        91.96,
+        92.44,
+        92.92,
+        93.4,
+        93.88,
+        94.36,
+        94.84,
+        95.32,
+        95.8,
+        96.28,
+        96.76,
+        97.24,
+        97.72,
+        98.2,
+        98.68,
+        99.16,
+        99.64,
+        100.12,
+        100.6,
+        101.08,
+        101.56,
+        102.04,
+        102.52,
+        103.0,
+        103.48,
+        103.96,
+        104.44,
+        104.92,
+        105.4,
+        105.88,
+        106.36,
+        106.84,
+        107.32,
+        107.8,
+        108.28,
+        108.76,
+        109.24,
+        109.72,
+        110.2,
+        110.68,
+        111.16,
+        111.64,
+        112.12,
+        112.6,
+        113.08,
+        113.56,
+        114.04,
+        114.52,
+        115.0,
+        115.48,
+        115.96,
+        116.44,
+        116.92,
+        117.4,
+        117.88,
+        150.8,
+        161.8,
+        175.32,
+        192.84,
+        212.88,
+        230.88,
+        248.88,
+        274.92,
+        301.96,
+        342.44
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1945432,
+          1973366
+        ],
+        [
+          1976447,
+          1982698
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 36,
+      "defaultName": "Title 36",
+      "duration": 365.16,
+      "chapters": 95,
+      "sizeBytes": 74477568,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        9.72,
+        20.16,
+        31.0,
+        41.2,
+        47.56,
+        57.92,
+        68.4,
+        79.24,
+        79.72,
+        80.2,
+        80.68,
+        81.16,
+        81.64,
+        82.12,
+        82.6,
+        83.08,
+        83.56,
+        84.04,
+        84.52,
+        85.0,
+        85.48,
+        85.96,
+        86.44,
+        86.92,
+        87.4,
+        87.88,
+        88.36,
+        88.84,
+        89.32,
+        89.8,
+        90.28,
+        90.76,
+        91.24,
+        91.72,
+        92.2,
+        92.68,
+        93.16,
+        93.64,
+        94.12,
+        94.6,
+        95.08,
+        95.56,
+        96.04,
+        96.52,
+        97.0,
+        97.48,
+        97.96,
+        98.44,
+        98.92,
+        99.4,
+        99.88,
+        100.36,
+        100.84,
+        101.32,
+        101.8,
+        102.28,
+        102.76,
+        103.24,
+        103.72,
+        104.2,
+        104.68,
+        105.16,
+        105.64,
+        106.12,
+        106.6,
+        107.08,
+        107.56,
+        108.04,
+        108.52,
+        109.0,
+        109.48,
+        109.96,
+        110.44,
+        110.92,
+        111.4,
+        111.88,
+        112.36,
+        112.84,
+        113.32,
+        113.8,
+        114.28,
+        114.76,
+        115.24,
+        148.16,
+        171.4,
+        194.84,
+        216.72,
+        241.92,
+        257.32,
+        279.0,
+        294.44,
+        308.24,
+        332.24
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          1982755,
+          2010531
+        ],
+        [
+          2013020,
+          2019115
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 48,
+      "defaultName": "Title 48",
+      "duration": 156.96,
+      "chapters": 25,
+      "sizeBytes": 21170176,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        9.52,
+        20.4,
+        20.88,
+        21.36,
+        21.84,
+        22.32,
+        22.8,
+        23.28,
+        23.76,
+        24.24,
+        24.72,
+        25.2,
+        25.68,
+        26.16,
+        26.64,
+        27.12,
+        27.6,
+        28.08,
+        61.0,
+        76.0,
+        87.96,
+        104.96,
+        124.04
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2499477,
+          2506593
+        ],
+        [
+          2507037,
+          2509808
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 49,
+      "defaultName": "Title 49",
+      "duration": 146.12,
+      "chapters": 22,
+      "sizeBytes": 23760896,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        15.36,
+        25.6,
+        26.08,
+        26.56,
+        27.04,
+        27.52,
+        28.0,
+        28.48,
+        28.96,
+        29.44,
+        29.92,
+        30.4,
+        30.88,
+        31.36,
+        31.84,
+        32.32,
+        65.24,
+        76.32,
+        99.04,
+        113.2
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2509842,
+          2518676
+        ],
+        [
+          2519092,
+          2521438
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 51,
+      "defaultName": "Title 51",
+      "duration": 134.8,
+      "chapters": 46,
+      "sizeBytes": 34985984,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        9.72,
+        20.28,
+        30.8,
+        41.64,
+        42.12,
+        42.6,
+        43.08,
+        43.56,
+        44.04,
+        44.52,
+        45.0,
+        45.48,
+        45.96,
+        46.44,
+        46.92,
+        47.4,
+        47.88,
+        48.36,
+        48.84,
+        49.32,
+        49.8,
+        50.28,
+        50.76,
+        51.24,
+        51.72,
+        52.2,
+        52.68,
+        53.16,
+        53.64,
+        54.12,
+        54.6,
+        55.08,
+        55.56,
+        56.04,
+        56.52,
+        57.0,
+        57.48,
+        57.96,
+        58.44,
+        58.92,
+        59.4,
+        59.88,
+        92.8,
+        101.88
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2616076,
+          2630582
+        ],
+        [
+          2631975,
+          2633153
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 52,
+      "defaultName": "Title 52",
+      "duration": 88.08,
+      "chapters": 14,
+      "sizeBytes": 15050752,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        17.44,
+        17.92,
+        18.4,
+        18.88,
+        19.36,
+        19.84,
+        20.32,
+        20.8,
+        21.28,
+        21.76,
+        22.24,
+        55.16
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          2633189,
+          2639173
+        ],
+        [
+          2639529,
+          2640532
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 71,
+      "defaultName": "Title 71",
+      "duration": 253.04,
+      "chapters": 30,
+      "sizeBytes": 142712832,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        27.48,
+        55.2,
+        68.16,
+        70.16,
+        73.72,
+        79.68,
+        86.12,
+        93.4,
+        102.36,
+        111.04,
+        144.88,
+        151.52,
+        159.4,
+        167.32,
+        175.48,
+        181.52,
+        189.6,
+        192.56,
+        196.52,
+        199.44,
+        202.36,
+        206.28,
+        209.16,
+        212.12,
+        215.08,
+        220.52,
+        189.12,
+        220.04,
+        221.0
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          3511307,
+          3526284
+        ],
+        [
+          3527066,
+          3569258
+        ],
+        [
+          3570346,
+          3571743
+        ],
+        [
+          3573841,
+          3575231
+        ],
+        [
+          3578292,
+          3580035
+        ],
+        [
+          3580084,
+          3580990
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 72,
+      "defaultName": "Title 72",
+      "duration": 1547.04,
+      "chapters": 68,
+      "sizeBytes": 221796352,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        16.0,
+        36.04,
+        40.04,
+        44.2,
+        64.24,
+        84.28,
+        104.32,
+        124.36,
+        144.4,
+        164.44,
+        184.68,
+        204.72,
+        224.76,
+        244.8,
+        264.84,
+        284.88,
+        323.8,
+        360.68,
+        400.52,
+        420.56,
+        440.6,
+        460.64,
+        480.68,
+        500.72,
+        520.76,
+        541.8,
+        563.84,
+        583.88,
+        603.92,
+        623.96,
+        660.0,
+        699.92,
+        739.84,
+        740.32,
+        757.68,
+        781.08,
+        786.8,
+        793.12,
+        815.96,
+        838.8,
+        861.64,
+        884.48,
+        907.32,
+        930.16,
+        951.52,
+        972.88,
+        994.24,
+        1015.6,
+        1036.96,
+        1058.32,
+        1097.24,
+        1134.12,
+        1173.96,
+        1196.4,
+        1218.8,
+        1241.2,
+        1263.64,
+        1286.08,
+        1308.48,
+        1332.92,
+        1357.36,
+        1381.8,
+        1406.24,
+        1430.68,
+        1466.72,
+        1506.64,
+        1546.56
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          3581032,
+          3673381
+        ],
+        [
+          3673387,
+          3689330
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": 73,
+      "defaultName": "Title 73",
+      "duration": 984.72,
+      "chapters": 77,
+      "sizeBytes": 398645248,
+      "aspect": "4:3",
+      "interactive": true,
+      "exportable": false,
+      "chapterTimes": [
+        0.0,
+        0.48,
+        52.76,
+        73.24,
+        96.08,
+        116.04,
+        136.08,
+        159.4,
+        164.36,
+        179.84,
+        246.48,
+        249.52,
+        254.44,
+        259.4,
+        265.12,
+        268.72,
+        272.12,
+        276.36,
+        281.16,
+        312.16,
+        318.16,
+        326.64,
+        334.12,
+        360.12,
+        380.12,
+        400.08,
+        420.04,
+        440.04,
+        450.0,
+        454.96,
+        462.32,
+        492.76,
+        496.24,
+        500.0,
+        505.56,
+        511.88,
+        516.72,
+        521.08,
+        529.08,
+        533.64,
+        564.64,
+        571.64,
+        580.12,
+        587.48,
+        617.32,
+        642.28,
+        653.84,
+        658.76,
+        683.68,
+        691.32,
+        698.16,
+        704.08,
+        710.64,
+        716.44,
+        720.44,
+        767.84,
+        772.16,
+        781.56,
+        791.04,
+        800.28,
+        809.0,
+        818.04,
+        818.52,
+        819.0,
+        819.48,
+        819.96,
+        850.96,
+        860.96,
+        870.96,
+        875.92,
+        880.48,
+        885.4,
+        889.72,
+        920.72,
+        942.72,
+        952.72,
+        962.72
+      ],
+      "aliases": [],
+      "extents": [
+        [
+          3690057,
+          3875188
+        ],
+        [
+          3875215,
+          3884702
+        ]
+      ],
+      "audio": [
+        {
+          "id": "0x80",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x81",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x82",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x83",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x84",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x85",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x86",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        },
+        {
+          "id": "0x87",
+          "lang": "",
+          "language": "Unlabeled",
+          "codec": "AC-3",
+          "channels": 2,
+          "note": null
+        }
+      ],
+      "subs": [
+        {
+          "id": "0x20",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        },
+        {
+          "id": "0x21",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        },
+        {
+          "id": "0x22",
+          "lang": "",
+          "language": "Unlabeled",
+          "note": null
+        }
+      ]
+    }
+  ]
+}

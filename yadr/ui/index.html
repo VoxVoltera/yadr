@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YADR</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="app">
+  <header class="top">
+    <div>
+      <h1 id="disc-title">YADR</h1>
+      <p id="disc-sub" class="sub"></p>
+    </div>
+    <button id="eject" class="btn btn-outline" type="button">Eject</button>
+  </header>
+  <p id="notice" class="notice" role="status" hidden></p>
+
+  <div class="shell">
+    <aside class="disccol">
+      <div id="map" class="map" aria-hidden="true"></div>
+      <p class="caption">Rings show where each video sits on the disc.</p>
+    </aside>
+    <main id="content" class="content">
+      <div id="lead"></div>
+      <div id="toolbar" class="toolbar" hidden>
+        <div class="toolbar-row">
+          <input id="q" type="search" placeholder="Search names" aria-label="Search names" autocomplete="off">
+          <select id="sort" aria-label="Sort">
+            <option value="disc">Disc order</option>
+            <option value="longest">Longest first</option>
+            <option value="shortest">Shortest first</option>
+            <option value="name">Name</option>
+          </select>
+        </div>
+        <div class="chips" role="group" aria-label="Length">
+          <button class="chip" type="button" data-len="all" aria-pressed="true">All</button>
+          <button class="chip" type="button" data-len="short" aria-pressed="false">Under 5 min</button>
+          <button class="chip" type="button" data-len="mid" aria-pressed="false">5 to 20 min</button>
+          <button class="chip" type="button" data-len="long" aria-pressed="false">Over 20 min</button>
+        </div>
+      </div>
+      <div id="body"></div>
+    </main>
+  </div>
+
+  <section id="selbar" class="dock" aria-label="Selection">
+    <div class="dock-inner">
+      <div class="selbar">
+        <span id="sel-text"></span>
+        <div class="selbar-actions">
+          <button id="sel-export" class="btn btn-primary" type="button">Export selected…</button>
+          <button id="sel-all" class="btn-quiet" type="button">Select all</button>
+          <button id="sel-clear" class="btn-quiet" type="button">Clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="jobs" class="dock" aria-label="Exports">
+    <div id="jobs-inner" class="dock-inner"></div>
+  </section>
+</div>
+
+<aside id="panel" class="panel" aria-label="Details">
+  <div class="panel-top">
+    <button id="panel-close" class="btn btn-outline" type="button">Close</button>
+  </div>
+  <div id="panel-body" class="panel-body"></div>
+</aside>
+
+<dialog id="sheet" class="sheet" aria-labelledby="sheet-title">
+  <form id="export-form">
+    <h2 id="sheet-title" class="sheet-title">Export</h2>
+
+    <div id="ex-range" class="range-line" hidden>
+      <span id="ex-range-text"></span>
+      <button id="ex-whole" class="btn-quiet" type="button">Whole video</button>
+    </div>
+
+    <div id="ex-name-field" class="field">
+      <label class="field-label" for="ex-name">File name</label>
+      <div class="namebox">
+        <input id="ex-name" name="filename" required autocomplete="off">
+        <span class="ext">.mkv</span>
+      </div>
+    </div>
+
+    <fieldset class="field">
+      <legend class="field-label">Quality</legend>
+      <label class="radio">
+        <input type="radio" name="quality" value="original" checked>
+        <span><span class="opt">Original</span><span class="opt-why" id="q-original"></span></span>
+      </label>
+      <label class="radio">
+        <input type="radio" name="quality" value="h264">
+        <span><span class="opt">Smaller (H.264)</span><span class="opt-why">Re-encoded, plays everywhere. Slower.</span></span>
+      </label>
+      <label class="radio">
+        <input type="radio" name="quality" value="h265">
+        <span><span class="opt">Smallest (H.265)</span><span class="opt-why">Re-encoded, about half the H.264 size. Slowest.</span></span>
+      </label>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend id="ex-audio-legend" class="field-label">Audio tracks</legend>
+      <div id="ex-audio" class="checks"></div>
+    </fieldset>
+
+    <fieldset class="field">
+      <legend id="ex-subs-legend" class="field-label">Subtitles</legend>
+      <div id="ex-subs" class="checks"></div>
+    </fieldset>
+
+    <div class="field">
+      <label class="field-label" for="ex-dir">Folder</label>
+      <div class="folder">
+        <input id="ex-dir" name="dir" required autocomplete="off">
+        <button id="ex-choose" class="btn btn-outline" type="button">Choose…</button>
+      </div>
+    </div>
+
+    <fieldset id="ex-files-field" class="field" hidden>
+      <legend class="field-label">Files</legend>
+      <ul id="ex-files" class="files"></ul>
+    </fieldset>
+
+    <p id="ex-error" class="form-error" role="alert" hidden></p>
+
+    <div class="sheet-actions">
+      <button id="ex-cancel" class="btn btn-outline" type="button">Cancel</button>
+      <button id="ex-submit" class="btn btn-primary" type="submit">Export</button>
+    </div>
+  </form>
+</dialog>
+
+<script src="disc.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=YADR
+GenericName=DVD Ripper
+Comment=Yet another DVD ripper with a browser-style interface
+Exec=yadr
+Icon=media-optical
+Terminal=false
+Categories=AudioVideo;Video;

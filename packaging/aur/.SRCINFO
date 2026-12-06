@@ -1,0 +1,25 @@
+pkgbase = yadr-git
+	pkgdesc = Yet another DVD ripper: a Python/GTK desktop app with a WebKit interface
+	pkgver = r0.0000000
+	pkgrel = 1
+	url = https://example.invalid/CHANGE-ME/yadr
+	arch = any
+	license = MIT
+	makedepends = git
+	depends = python
+	depends = python-gobject
+	depends = gtk3
+	depends = webkit2gtk-4.1
+	depends = ffmpeg
+	depends = mpv
+	depends = libdvdcss
+	depends = udisks2
+	depends = util-linux
+	depends = xdg-utils
+	optdepends = zenity: folder picker in --browser mode
+	provides = yadr
+	conflicts = yadr
+	source = git+https://example.invalid/CHANGE-ME/yadr.git
+	sha256sums = SKIP
+
+pkgname = yadr-git

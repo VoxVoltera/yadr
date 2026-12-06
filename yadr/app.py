@@ -1,35 +1,28 @@
-"""YADR backend: HTTP API, drive watcher, thumbnail worker, export jobs, window."""
+"""YADR backend: drive watcher, thumbnail worker, export jobs, player, names and settings. No UI."""
 import argparse
-import hmac
 import json
 import os
 import queue
 import re
-import secrets
-import signal
 import subprocess
 import sys
 import tempfile
 import threading
 import time
-from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
-from urllib.parse import parse_qs, urlsplit
 
 from . import disc
 
-HERE = os.path.dirname(os.path.abspath(__file__))
-UI_DIR = os.path.join(HERE, "ui")
 CACHE_DIR = os.path.expanduser("~/.cache/yadr")
 NAMES_FILE = os.path.expanduser("~/.local/share/yadr/names.json")
+SETTINGS_FILE = os.path.expanduser("~/.config/yadr/settings.json")
+THEMES = ("system", "light", "dark")
 DRIVE = threading.Lock()  # the one DVD drive: every ffmpeg read (thumbnail or export) holds it
 CHILDREN = set()          # live ffmpeg/mpv processes, terminated on shutdown
 QUALITY = ("original", "h264", "h265")
 
 
 class ApiError(Exception):
-    def __init__(self, code, msg):
-        super().__init__(msg)
-        self.code = code
+    """A user-facing error. The message is shown as it is."""
 
 
 def log(*a):
@@ -109,6 +102,51 @@ def find_item(d, title):
         if item["title"] == title:
             return item
     return None
+
+
+def check_play(d, title, audio, sub, chapter):
+    """Validate a play request against disc d. Returns the title's item."""
+    if not isinstance(title, int) or not 1 <= title <= 99:
+        raise ApiError("bad title")
+    item = find_item(d, title)
+    if not item:
+        raise ApiError("No such title")
+    if (audio is not None and audio not in [a["id"] for a in item["audio"]]) or \
+            (sub is not None and sub not in [s["id"] for s in item["subs"]]):
+        raise ApiError("bad track selection")
+    if chapter is not None and not (type(chapter) is int and 1 <= chapter <= item["chapters"]):
+        raise ApiError("bad chapter")
+    return item
+
+
+def check_export(d, title, quality, audio, subs, folder, filename, chapters):
+    """Validate an export request against disc d. Returns (item, duration, folder, name)."""
+    item = find_item(d, title)
+    if not item:
+        raise ApiError("No such title")
+    if not item["exportable"]:
+        raise ApiError("This title can't be exported")
+    if quality not in QUALITY:
+        raise ApiError("bad quality")
+    audio, subs = audio or [], subs or []
+    if not all(isinstance(v, list) and all(isinstance(x, str) for x in v) for v in (audio, subs)):
+        raise ApiError("bad track selection")
+    if not (set(audio) <= {a["id"] for a in item["audio"]} and set(subs) <= {s["id"] for s in item["subs"]}):
+        raise ApiError("bad track selection")
+    duration = item["duration"]
+    if chapters is not None:
+        ok = isinstance(chapters, list) and len(chapters) == 2 and all(type(c) is int for c in chapters) \
+            and 1 <= chapters[0] <= chapters[1] <= item["chapters"]
+        first = chapter_span(item, chapters[0]) if ok else None
+        last = chapter_span(item, chapters[1]) if ok else None
+        if not (first and last):  # bad range, or chapterTimes doesn't cover it
+            raise ApiError("bad chapter range")
+        duration = last[1] - first[0]
+    folder = os.path.expanduser(str(folder or "~/Videos"))
+    if not os.path.isabs(folder):
+        raise ApiError("folder must be an absolute path")
+    name = re.sub(r"[\x00-\x1f\x7f/]", "", str(filename or item["defaultName"])).strip()[:200]
+    return item, duration, folder, name or f"Title {item['title']}"
 
 
 def thumb_cmd(dev, item, main, out, chap=None):
@@ -238,6 +276,7 @@ class Jobs:
         for j in self.all:
             if j.proc and j.proc.poll() is None:
                 j.proc.kill()
+                j.proc.wait()
         for j in self.all:
             if j.status != "done" and os.path.exists(j.path + ".part"):
                 os.remove(j.path + ".part")
@@ -310,12 +349,32 @@ class Jobs:
                 job.eta = None
 
 
+def write_json(path, obj):
+    """Atomic write: a crash mid-write leaves the old file, not a truncated one."""
+    os.makedirs(os.path.dirname(path), exist_ok=True)
+    tmp = path + ".tmp"
+    with open(tmp, "w") as f:
+        json.dump(obj, f, indent=1)
+    os.replace(tmp, path)
+
+
+def load_settings():
+    try:
+        with open(SETTINGS_FILE) as f:
+            theme = json.load(f).get("theme")
+    except (OSError, ValueError, AttributeError):
+        theme = None
+    return {"theme": theme if theme in THEMES else "system"}
+
+
+def save_settings(settings):
+    write_json(SETTINGS_FILE, settings)
+
+
 class App:
-    def __init__(self, token):
-        self.token = token
+    def __init__(self):
         self.lock = threading.Lock()
         self.wake = threading.Event()
-        self.window = None
         self.drive = None          # {"device", "label", "hasDisc"}
         self.status, self.error, self.disc = "scanning", None, None  # until the first drive poll says otherwise
         self.key = None            # (device, label) of the last scan attempt
@@ -334,13 +393,6 @@ class App:
                 return json.load(f)
         except (OSError, ValueError):
             return {}
-
-    def _save_names(self):
-        os.makedirs(os.path.dirname(NAMES_FILE), exist_ok=True)
-        tmp = NAMES_FILE + ".tmp"
-        with open(tmp, "w") as f:
-            json.dump(self.names, f, indent=1)
-        os.replace(tmp, NAMES_FILE)
 
     # drive watcher -----------------------------------------------------
     def _set_scan(self, status, d=None, error=None):
@@ -409,7 +461,7 @@ class App:
         with self.lock:
             d = self.disc if self.status == "ready" else None
             dev = self.drive["device"] if self.drive else None
-        if d is None or self.jobs.active() or self.mpv_running():
+        if d is None or dev is None or self.jobs.active() or self.mpv_running():
             return False
         item, main, chap = self._next_thumb(d)
         if item is None:
@@ -461,7 +513,7 @@ class App:
             except subprocess.TimeoutExpired:
                 self.mpv.kill()
 
-    def play(self, dev, title, opts):
+    def _launch_mpv(self, dev, title, opts):
         self.stop_mpv()
         os.makedirs(CACHE_DIR, exist_ok=True)
         with open(os.path.join(CACHE_DIR, "mpv.log"), "w") as log_file:
@@ -478,175 +530,104 @@ class App:
             return {
                 "drives": [self.drive] if self.drive else [],
                 "scan": {"status": self.status, "error": self.error, "disc": d},
-                "names": self.names.get(d["id"], {}) if d else {},
+                "names": dict(self.names.get(d["id"], {})) if d else {},
                 "thumbs": thumbs_of(d["id"]) if d else [],
                 "chapterThumbs": chapter_thumbs_of(d["id"]) if d else {},
                 "jobs": self.jobs.public(),
                 "playing": {"title": self.mpv_title} if self.mpv_running() else None,
             }
 
-    # POST routes -------------------------------------------------------
-    def post(self, path, body):
-        if path == "/api/scan":
-            self.key = None
-            self.wake.set()
-            return 200, {"ok": True}
-        if path == "/api/eject":
-            if not self.drive:
-                raise ApiError(409, "No drive")
-            p = subprocess.run(["eject", self.drive["device"]], capture_output=True, text=True, timeout=60)
-            if p.returncode:
-                raise ApiError(500, p.stderr.strip() or "eject failed")
-            self.key = None
-            self.wake.set()
-            return 200, {"ok": True}
-        if path == "/api/chapthumbs":
-            return self._chapthumbs(body)
-        if path == "/api/play":
-            return self._play(body)
-        if path == "/api/export":
-            return self._export(body)
-        if path == "/api/rename":
-            return self._rename(body)
-        if path == "/api/choose-folder":
-            return 200, {"dir": self._choose_folder(body.get("start"))}
-        m = re.fullmatch(r"/api/jobs/(\d+)/(cancel|reveal)", path)
-        if m:
-            job = self.jobs.get(m[1])
-            if not job:
-                raise ApiError(404, "No such job")
-            if m[2] == "cancel":
-                self.jobs.cancel(job)
-                return 200, job.public()
-            subprocess.Popen(["xdg-open", os.path.dirname(job.path)], stdin=subprocess.DEVNULL,
-                             stderr=subprocess.DEVNULL)
-            return 200, {"ok": True}
-        raise ApiError(404, "not found")
+    # public interface (the GUI calls these) ----------------------------
+    def rescan(self):
+        self.key = None
+        self.wake.set()
 
-    def _chapthumbs(self, body):
-        title = body.get("title")
+    def eject(self):
+        if not self.drive:
+            raise ApiError("No drive")
+        p = subprocess.run(["eject", self.drive["device"]], capture_output=True, text=True, timeout=60)
+        if p.returncode:
+            raise ApiError(p.stderr.strip() or "eject failed")
+        self.key = None
+        self.wake.set()
+
+    def chapter_thumbs(self, title):
         if not isinstance(title, int):
-            raise ApiError(400, "bad title")
+            raise ApiError("bad title")
         with self.lock:
             if not self.disc:
-                raise ApiError(409, "The disc isn't ready")
+                raise ApiError("The disc isn't ready")
             item = find_item(self.disc, title)
             if not item:
-                raise ApiError(404, "No such title")
+                raise ApiError("No such title")
             for n in range(1, item["chapters"] + 1):
                 span = chapter_span(item, n)  # skips padding-length and uncovered chapters
                 if span and span[1] - span[0] >= 2 and (title, n) not in self.chap_queue:
                     self.chap_queue.append((title, n))
-        return 200, {"ok": True}
 
-    def _play(self, body):
+    def play(self, title, audio=None, sub=None, chapter=None):
         if not self.drive:
-            raise ApiError(409, "No drive")
+            raise ApiError("No drive")
         with self.lock:
             d = self.disc
         if not d:
-            raise ApiError(409, "The disc isn't ready")
-        title, audio, sub = body.get("title"), body.get("audio"), body.get("sub")
-        if not isinstance(title, int) or not 1 <= title <= 99:
-            raise ApiError(400, "bad title")
-        item = find_item(d, title)
-        if not item:
-            raise ApiError(404, "No such title")
-        if (audio is not None and audio not in [a["id"] for a in item["audio"]]) or \
-                (sub is not None and sub not in [s["id"] for s in item["subs"]]):
-            raise ApiError(400, "bad track selection")
-        chapter = body.get("chapter")
-        if chapter is not None and not (type(chapter) is int and 1 <= chapter <= item["chapters"]):
-            raise ApiError(400, "bad chapter")
+            raise ApiError("The disc isn't ready")
+        item = check_play(d, title, audio, sub, chapter)
         opts = mpv_track_args(item, audio, sub) + ([f"--start=#{chapter}"] if chapter else [])  # mpv's #n is 1-based
-        self.play(self.drive["device"], title, opts)
-        return 200, {"ok": True, "playing": {"title": title}}
+        self._launch_mpv(self.drive["device"], title, opts)
 
-    def _export(self, body):
+    def export(self, title, quality, audio, subs, folder, filename, chapters=None):
         with self.lock:
             d, dev = self.disc, (self.drive or {}).get("device")
         if self.status != "ready" or not d:
-            raise ApiError(409, "The disc isn't ready")
-        item = find_item(d, body.get("title"))
-        if not item:
-            raise ApiError(404, "No such title")
-        if not item["exportable"]:
-            raise ApiError(400, "This title can't be exported")
-        quality = body.get("quality")
-        if quality not in QUALITY:
-            raise ApiError(400, "bad quality")
-        audio, subs = body.get("audio") or [], body.get("subs") or []
-        if not all(isinstance(v, list) and all(isinstance(x, str) for x in v) for v in (audio, subs)):
-            raise ApiError(400, "bad track selection")
-        if not (set(audio) <= {a["id"] for a in item["audio"]} and set(subs) <= {s["id"] for s in item["subs"]}):
-            raise ApiError(400, "bad track selection")
-        chapters, duration = body.get("chapters"), item["duration"]
-        if chapters is not None:
-            ok = isinstance(chapters, list) and len(chapters) == 2 and all(type(c) is int for c in chapters) \
-                and 1 <= chapters[0] <= chapters[1] <= item["chapters"]
-            spans = ok and chapter_span(item, chapters[0]) and chapter_span(item, chapters[1])
-            if not spans:  # bad range, or chapterTimes doesn't cover it
-                raise ApiError(400, "bad chapter range")
-            duration = spans[1][1] - spans[0][0]
-        folder = os.path.expanduser(str(body.get("dir") or "~/Videos"))
-        if not os.path.isabs(folder):
-            raise ApiError(400, "folder must be an absolute path")
-        name = re.sub(r"[\x00-\x1f\x7f/]", "", str(body.get("filename") or item["defaultName"])).strip()[:200]
-        name = name or f"Title {item['title']}"
+            raise ApiError("The disc isn't ready")
+        item, duration, folder, name = check_export(d, title, quality, audio, subs, folder, filename, chapters)
+        audio, subs = audio or [], subs or []
         try:
             os.makedirs(folder, exist_ok=True)
         except OSError as e:
-            raise ApiError(400, f"can't create folder: {e}")
+            raise ApiError(f"can't create folder: {e}")
         taken = self.jobs.paths_in_flight()
         path, n = os.path.join(folder, name + ".mkv"), 2
         while os.path.exists(path) or os.path.exists(path + ".part") or path in taken:
             path = os.path.join(folder, f"{name} ({n}).mkv")
             n += 1
         spec = (dev, item["title"], quality, audio, subs, name, chapters)
-        return 200, self.jobs.add(spec, path, duration).public()
+        return self.jobs.add(spec, path, duration).public()
 
-    def _rename(self, body):
-        title, name = body.get("title"), str(body.get("name") or "").strip()
+    def rename(self, title, name):
+        name = str(name or "").strip()
         if not isinstance(title, int):
-            raise ApiError(400, "bad title")
+            raise ApiError("bad title")
         with self.lock:
             if not self.disc:
-                raise ApiError(409, "No disc")
+                raise ApiError("No disc")
             names = self.names.setdefault(self.disc["id"], {})
             if name:
                 names[str(title)] = name[:200]
             else:
                 names.pop(str(title), None)
-            self._save_names()
-            return 200, {"ok": True, "names": dict(names)}
+            write_json(NAMES_FILE, self.names)
+            return dict(names)
 
-    def _choose_folder(self, start):
-        start = os.path.expanduser(str(start or ""))
-        start = start if os.path.isdir(start) else None
-        if self.window is None:  # browser mode
-            cmd = ["zenity", "--file-selection", "--directory"] + ([f"--filename={start}/"] if start else [])
-            p = subprocess.run(cmd, capture_output=True, text=True)
-            return p.stdout.strip() if p.returncode == 0 and p.stdout.strip() else None
-        return self._gtk_folder(start)
+    def cancel_job(self, jid):
+        job = self.jobs.get(jid)
+        if not job:
+            raise ApiError("No such job")
+        self.jobs.cancel(job)
 
-    def _gtk_folder(self, start):
-        from gi.repository import GLib, Gtk
-        result, done = {}, threading.Event()
+    def reveal_job(self, jid):
+        job = self.jobs.get(jid)
+        if not job:
+            raise ApiError("No such job")
+        subprocess.Popen(["xdg-open", os.path.dirname(job.path)], stdin=subprocess.DEVNULL,
+                         stderr=subprocess.DEVNULL)
 
-        def ask():  # runs on the GTK main thread
-            dlg = Gtk.FileChooserNative.new("Choose a folder", self.window,
-                                            Gtk.FileChooserAction.SELECT_FOLDER, "Choose", "Cancel")
-            if start:
-                dlg.set_current_folder(start)
-            if dlg.run() == Gtk.ResponseType.ACCEPT:
-                result["dir"] = dlg.get_filename()
-            dlg.destroy()
-            done.set()
-            return False
-
-        GLib.idle_add(ask)
-        done.wait(600)
-        return result.get("dir")
+    def thumb_path(self, disc_id, title, chapter=None):
+        if not re.fullmatch(r"[0-9a-f]{16}", str(disc_id)):
+            return None
+        f = thumb_file(disc_id, title, chapter)
+        return f if os.path.isfile(f) else None
 
     def shutdown(self):
         self.jobs.stop()
@@ -660,129 +641,21 @@ class App:
                 p.kill()
 
 
-def make_handler(app):
-    class Handler(SimpleHTTPRequestHandler):
-        def __init__(self, *a, **kw):
-            super().__init__(*a, directory=UI_DIR, **kw)
-
-        def log_message(self, fmt, *args):
-            pass
-
-        def send_bytes(self, code, ctype, body):
-            self.send_response(code)
-            self.send_header("Content-Type", ctype)
-            self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
-            self.end_headers()
-            self.wfile.write(body)
-
-        def send_json(self, code, obj):
-            self.send_bytes(code, "application/json", json.dumps(obj).encode())
-
-        def authorized(self, u):
-            supplied = self.headers.get("X-YADR-Token")
-            if supplied is None and u.path.startswith("/api/thumb/"):  # <img> can't send headers
-                supplied = parse_qs(u.query).get("t", [None])[0]
-            return hmac.compare_digest(supplied or "", app.token)
-
-        def do_GET(self):
-            u = urlsplit(self.path)
-            if not u.path.startswith("/api/"):
-                return super().do_GET()
-            if not self.authorized(u):
-                return self.send_json(403, {"error": "forbidden"})
-            if u.path == "/api/state":
-                return self.send_json(200, app.state())
-            m = re.fullmatch(r"/api/thumb/([0-9a-f]{16})/([0-9]+)(?:-c([0-9]+))?\.jpg", u.path)
-            if m:
-                f_path = thumb_file(m[1], int(m[2]), int(m[3]) if m[3] else None)
-                if os.path.isfile(f_path):
-                    with open(f_path, "rb") as f:
-                        return self.send_bytes(200, "image/jpeg", f.read())
-            self.send_json(404, {"error": "not found"})
-
-        def do_POST(self):
-            u = urlsplit(self.path)
-            if not u.path.startswith("/api/") or not self.authorized(u):
-                return self.send_json(403, {"error": "forbidden"})
-            try:
-                n = int(self.headers.get("Content-Length") or 0)
-                if n < 0:
-                    raise ValueError
-                body = json.loads(self.rfile.read(n) or b"{}")
-                if not isinstance(body, dict):
-                    raise ValueError
-            except ValueError:
-                return self.send_json(400, {"error": "body must be a JSON object"})
-            try:
-                code, obj = app.post(u.path, body)
-            except ApiError as e:
-                code, obj = e.code, {"error": str(e)}
-            except Exception as e:
-                log("request failed:", u.path, e)
-                code, obj = 500, {"error": str(e)}
-            self.send_json(code, obj)
-
-    return Handler
-
-
-def run_window(app, url):
-    from gi.repository import GLib, Gtk, WebKit2
-    win = Gtk.Window(title="YADR")
-    win.set_default_size(1180, 780)
-    win.set_size_request(900, 600)
-    view = WebKit2.WebView()
-    view.load_uri(url)
-    win.add(view)
-    win.connect("destroy", lambda *_: Gtk.main_quit())
-    app.window = win
-    for sig in (signal.SIGTERM, signal.SIGINT):
-        GLib.unix_signal_add(GLib.PRIORITY_DEFAULT, sig, Gtk.main_quit)
-    win.show_all()
-    Gtk.main()
-
-
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="yadr", description="Rip and play DVDs.")
-    ap.add_argument("--browser", action="store_true", help="serve the UI to the system browser")
-    ap.add_argument("--port", type=int, default=0, help="port on 127.0.0.1 (default: random)")
-    ap.add_argument("--no-open", action="store_true", help="in browser mode, don't open a browser")
+    ap.add_argument("--mock", nargs="?", const="1", choices=("1", "movie"), metavar="VARIANT",
+                    help="use the fixture disc instead of a drive ('movie': a synthetic movie disc)")
     args = ap.parse_args(argv)
 
-    if not args.browser:
-        try:
-            import gi
-            gi.require_version("Gtk", "3.0")
-            gi.require_version("WebKit2", "4.1")
-            from gi.repository import Gtk, WebKit2  # noqa: F401
-        except (ImportError, ValueError) as e:
-            print(f"YADR: GTK/WebKit unavailable ({e}); using the browser instead.")
-            args.browser = True
-
-    app = App(secrets.token_urlsafe(24))
-    server = ThreadingHTTPServer(("127.0.0.1", args.port), make_handler(app))
-    url = f"http://127.0.0.1:{server.server_address[1]}/?t={app.token}"
-    threading.Thread(target=server.serve_forever, daemon=True).start()
-    threading.Thread(target=app.watch_loop, daemon=True).start()
-    threading.Thread(target=app.thumb_loop, daemon=True).start()
-    print(f"YADR: {url}", flush=True)
-
-    if not args.browser:
-        try:
-            run_window(app, url)
-        finally:
-            app.shutdown()
-            server.shutdown()
-        return
-
-    if not args.no_open:
-        subprocess.Popen(["xdg-open", url], stdin=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-    signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+    if args.mock:
+        from .mock import MockApp
+        app = MockApp(args.mock)
+    else:
+        app = App()
+        threading.Thread(target=app.watch_loop, daemon=True).start()
+        threading.Thread(target=app.thumb_loop, daemon=True).start()
     try:
-        while True:
-            time.sleep(1)
-    except (KeyboardInterrupt, SystemExit):
-        pass
+        from .gui import run
+        run(app)
     finally:
         app.shutdown()
-        server.shutdown()

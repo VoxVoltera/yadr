@@ -6,6 +6,8 @@ Test disc: *Beauty and the Beast* 2002 bonus disc (PAL, 4:3, 74 titles). Its IFO
 
 ## Stack (decided; do not change)
 
+> **Superseded by section 5 (version 3, native GTK4 UI).** The stack, HTTP API, `--browser` mode and `yadr/ui/` web files described in sections 1–4 are replaced there. Everything else in sections 1–4 (disc parsing, backend behaviour, the design and motion) still holds unless section 5 changes it.
+
 - Python 3 stdlib only, plus PyGObject (`gi`: Gtk 3.0 + WebKit2 4.1, already installed). No pip installs.
 - The UI is HTML/CSS/JS in `yadr/ui/`, served by a local `http.server.ThreadingHTTPServer` on `127.0.0.1` with a random port. It's shown in a GTK window holding a WebKit2 WebView. `--browser` opens the system browser instead (for dev and testing).
 - External tools: `ffmpeg`/`ffprobe` (has the `dvdvideo` demuxer; libdvdcss handles CSS), `mpv`, `udisksctl`, `lsblk`, `eject`, `xdg-open`, `zenity` (folder picker in `--browser` mode).
@@ -216,3 +218,53 @@ Requested by the user: "a bit fancier, with some animations and controls". Motio
 
 ### 4.7 Mock mode
 Mock mode must exercise everything above: synthetic `chapterTimes` for mock items that lack them, fake chapter thumbs (placeholders that become "ready" after a delay), a fake running job whose progress advances so the laser and reading animation can be seen, and batch export creating several fake jobs.
+
+## 5. Version 3: native GTK4 UI (replaces WebKit)
+
+Requested by the user: the web UI in a WebKit window used 300–500 MB of RAM. Rebuild it natively, keeping the look (now with a dark theme) and all the v2 features and motion. Decisions (from the user): **Python + GTK4 + libadwaita**, a theme setting (Follow system / Light / Dark), keep all motion, delete the HTML UI and browser mode.
+
+### 5.1 Stack
+- Python 3 stdlib plus PyGObject with `Gtk 4.0` and `Adw 1` (GTK 4.24 and libadwaita 1.10 are installed), and pycairo for the disc map. No pip installs, no WebKit, no HTTP server.
+- Delete: `yadr/ui/` (HTML/CSS/JS), `ThreadingHTTPServer` and the request handler, the token, `--browser`/`--port`/`--no-open`, the zenity folder picker, and the GTK3/WebKit window.
+- Layout:
+  ```
+  yadr/disc.py      unchanged
+  yadr/app.py       backend: drive watcher, thumbnail worker, jobs, player, names, settings (no UI, no gi imports)
+  yadr/mock.py      MockApp: same public interface as App, driven by the fixture (no drive, no ffmpeg, no mpv)
+  yadr/gui/         the GTK4/libadwaita UI (split into modules as it makes sense, e.g. window.py, discmap.py, rows.py, panel.py, export.py, style.css)
+  yadr/__main__.py  -> app.main()
+  ```
+- Target: resident memory under 120 MB after the mock disc has loaded (`python3 -m yadr --mock`, measured from `/proc/<pid>/status` VmRSS).
+
+### 5.2 Backend interface (app.py)
+The UI calls `App` methods directly instead of HTTP. Keep every validation rule from sections 2 and 4.2 (they now raise `ApiError(msg)`; the HTTP status code goes away).
+- `state() -> dict`: same shape as the old `GET /api/state`. The UI polls it every 1 s on the GTK main thread with `GLib.timeout_add`, and must re-render only what changed.
+- `rescan()`, `eject()`, `chapter_thumbs(title)`, `play(title, audio=None, sub=None, chapter=None)`, `export(title, quality, audio, subs, folder, filename, chapters=None) -> job dict`, `rename(title, name) -> names dict`, `cancel_job(id)`, `reveal_job(id)`, `thumb_path(disc_id, title, chapter=None) -> str | None` (the cached file if it exists), `shutdown()`.
+- Calls that run a subprocess or can wait (eject, play, reveal) must not block the GTK main thread: the UI runs them in a worker thread and delivers the result or error back with `GLib.idle_add`. Errors are shown as an `Adw.Toast`.
+- **Settings**: `~/.config/yadr/settings.json`, `{"theme": "system" | "light" | "dark"}` (default `system`), written atomically like `names.json`. Load/save helpers live in app.py.
+- `main()`: `python3 -m yadr [--mock | --mock=movie]`. It creates `App` (or `MockApp`), starts the watcher and thumbnail threads (real App only), runs the `Adw.Application`, and calls `shutdown()` on exit (stop mpv/ffmpeg, delete `.part` files). SIGINT/SIGTERM quit cleanly through `GLib.unix_signal_add`. Application id: `io.github.voxvoltera.yadr`.
+- The folder picker moves to the UI: `Gtk.FileDialog.select_folder`.
+
+### 5.3 Mock mode (yadr/mock.py)
+Replaces section 4.7. `--mock` loads `tests/fixtures/beauty_beast_disc2.json` as a ready disc; `--mock=movie` wraps it into a synthetic movie disc (a long main title plus one version) so the movie block can be checked. Synthetic `chapterTimes` (even spacing) for items that lack them. `play` only sets `playing`. `export` creates jobs whose progress advances over about 20 s, one running at a time (a job named `fail` fails at 30 %). `rename` is in memory. Chapter thumbs and thumbs don't exist (placeholders show). `rescan` goes to `scanning` for 1.2 s and back.
+
+### 5.4 Theme and tokens
+- `Adw.StyleManager` color scheme follows the setting: `DEFAULT` (follow system), `FORCE_LIGHT`, `FORCE_DARK`. The header bar has a menu button with a "Theme" radio section: "Follow system", "Light", "Dark". Changing it applies at once and is saved.
+- One `Gtk.CssProvider` (`yadr/gui/style.css`) holds the tokens as `@define-color`, with a dark variant applied when `Adw.StyleManager.get_dark()` is true (load a second provider or swap a style class on the window; follow `notify::dark`).
+- Light tokens: as in section 3. Dark tokens: `polycarb #16181D`, `pressed #20232A`, `ink #E7E9ED`, `graphite #9BA1AE`, hairlines graphite at 25 %. Laser accents in dark (focus rings, progress lines, map highlight, laser dot) use `#F0505C`; laser-filled buttons keep `#D3172A` with white text in both themes (contrast ≥ 4.5:1). The disc's data-side gradient keeps its hues in dark but is drawn at about 80 % opacity, and the unwritten outer band and hub stay lighter than the data side.
+- Fonts, sizes, sentence case and the "no all-caps, no eyebrows, no middle-dot strings, no arrows, no emoji" rules from section 3 still hold (GTK CSS `font-family` / `font-weight` / `font-size`, `font-features: "tnum"` for durations and sizes).
+
+### 5.5 Widgets (mapping from the web UI)
+- Window: `Adw.ApplicationWindow` titled "YADR", 1180×780 default, min 900×600, with an `Adw.ToastOverlay`. Header: disc title (34 px, Archivo SemiExpanded 800) and subtitle line, Eject button, theme menu.
+- Disc column: a `Gtk.DrawingArea` (about 340 px, stays put while the content scrolls) drawn with cairo, plus the caption. The conic gradient is drawn as thin wedges (cairo has no conic gradient) and cached to a surface per size and theme. All map animations from sections 3 and 4.3 (scanning rotation, ring draw-in on ready, spin-up on Play, steady turning plus read progress and laser dot during export, coast down, 250 ms hover ripple, pinned rings for the open item) run from one `add_tick_callback` that is removed when nothing moves. Hover on the map: `Gtk.EventControllerMotion` → radius → item, highlight its row, and show a tooltip naming it. Hover/focus on a row highlights its rings.
+- Content column: `Gtk.ScrolledWindow`; the movie block, bonus-disc sentence, sticky toolbar, Extras list, collections, and "Menus, games and galleries (N)". Collections and the "other" section expand/collapse with `Gtk.Revealer` (slide down, 220 ms) and a rotating chevron. Build rows once per disc, then update thumbs, names, selection and job state in place.
+- Thumbnails: `Gtk.Picture` of the cached jpg (`Gdk.Texture.new_from_filename`), aspect-correct, with the pressed-tone placeholder and small title number until it exists; fade in over 150 ms (`Gtk.Revealer` crossfade or CSS opacity transition).
+- Inline rename: `Gtk.EditableLabel` (click or F2 to edit, Enter saves, Esc cancels) → `App.rename`.
+- Detail panel: a `Gtk.Revealer` (slide left, 220 ms in) in a `Gtk.Overlay` over the content column, 560 px, with all of section 4.4 (preview, meta, Play/Export, tracks, chapters with thumbs, range selection by click and shift-click/Shift+Enter, range bar). Esc and the close button close it, and focus returns to the row.
+- Export sheet: an `Adw.Dialog` (focus trap and Esc come with it) with every field of sections 3, 4.4 and 4.5: file name with static ".mkv", quality radio rows (`Gtk.CheckButton` groups), audio/subtitle checkboxes, folder entry plus "Choose…", Range line with "Whole video", batch mode ("Export N videos", language unions, file list, summary toast "Queued N exports").
+- Toolbar (search, length chips as `Gtk.ToggleButton`s in a group, sort dropdown), flat vs nested list, empty result with "Clear filters".
+- Checkboxes (`Gtk.CheckButton`, collections show the inconsistent state), selection bar and job bar as `Gtk.Revealer`s sliding up from the bottom. Job rows: name, thin progress line (`Gtk.ProgressBar` styled laser), percent, speed, time left, Cancel; Done: "Exported \"…\"" + "Show in folder"; Failed: "Export failed: …" + "Dismiss". Newest first, max 3 visible.
+- Play feedback: the Play button reads "Opening mpv" for about 1.5 s.
+- Status states (nodrive, nodisc, scanning, error + "Try again") as in section 3, with the dashed empty disc on the map.
+- Motion: GTK widget transitions where they exist (revealers, CSS `transition`), and `prefers-reduced-motion` becomes the GTK setting `gtk-enable-animations`: when it's off, the disc doesn't spin or draw in and everything changes instantly.
+- Accessibility: everything reachable by keyboard, visible focus rings in laser, rows have accessible labels, the disc map is hidden from assistive tech (`Gtk.AccessibleRole.PRESENTATION` or equivalent), text contrast ≥ 4.5:1 in both themes.

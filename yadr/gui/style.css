@@ -1,0 +1,200 @@
+/* Light tokens (docs/spec.md section 3). dark.css redefines the same names for dark mode. */
+@define-color yadr_polycarb #E3E5E9;
+@define-color yadr_pressed #F4F5F7;
+@define-color yadr_ink #1A1E28;
+@define-color yadr_graphite #5A6070;
+@define-color yadr_hairline alpha(#5A6070, 0.25);
+@define-color yadr_laser #D3172A;
+@define-color yadr_laser_fill #D3172A;
+
+window.background,
+headerbar {
+  background-color: @yadr_polycarb;
+  color: @yadr_ink;
+}
+
+window {
+  font-family: "Archivo", "Fira Sans", sans-serif;
+  font-size: 14px;
+}
+
+.disc-title {
+  font-family: "Archivo SemiExpanded", "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 34px;
+  letter-spacing: -0.01em;
+}
+
+.disc-sub,
+.caption,
+.secondary {
+  color: @yadr_graphite;
+}
+
+.caption {
+  font-size: 12.5px;
+}
+
+.heading {
+  font-family: "Archivo SemiExpanded", "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 22px;
+}
+
+.section-toggle label {
+  font-family: "Archivo SemiExpanded", "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 17.5px;
+}
+
+.movie-name {
+  font-size: 22px;
+  font-weight: 600;
+}
+
+.item-name {
+  font-weight: 500;
+}
+
+.tnum {
+  font-feature-settings: "tnum";
+}
+
+.item-row {
+  padding: 12px 0;
+  border-bottom: 1px solid @yadr_hairline;
+}
+
+.yadr-hot {
+  background: @yadr_pressed;
+  border-radius: 6px;
+}
+
+.thumb {
+  background: @yadr_pressed;
+  border-radius: 3px;
+}
+
+.thumb-number {
+  font-family: "Archivo SemiExpanded", "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 12.5px;
+  color: @yadr_graphite;
+}
+
+button {
+  border-radius: 6px;
+}
+
+button:active {
+  transform: scale(0.97);
+  transition: transform 80ms ease-out;
+}
+
+/* The export sheet's body takes the raised surface. Without it the system GTK theme (adw-gtk3-dark here) paints
+   the dialog dark whatever the colour scheme is. */
+.sheet {
+  background-color: @yadr_pressed;
+  color: @yadr_ink;
+}
+
+button.laser-fill,
+button.laser-fill:hover {
+  background: @yadr_laser_fill;
+  color: #FFFFFF;
+}
+
+button:focus-visible,
+editablelabel:focus-visible,
+dropdown:focus-visible {
+  outline: 2px solid @yadr_laser;
+  outline-offset: 2px;
+}
+
+.chevron image {
+  -gtk-icon-transform: rotate(0deg);
+  transition: -gtk-icon-transform 220ms ease-out;
+}
+
+.chevron.open image {
+  -gtk-icon-transform: rotate(90deg);
+}
+
+.sub-heading {
+  font-family: "Archivo SemiExpanded", "Archivo", sans-serif;
+  font-weight: 800;
+  font-size: 17.5px;
+}
+
+.error {
+  color: @yadr_laser;
+}
+
+/* Export checkboxes: quiet until the row is hovered, anything is selected, or the box has keyboard focus. */
+.pick {
+  opacity: 0.3;
+  transition: opacity 150ms ease-out;
+}
+
+.pick check {
+  transform: scale(0.8);
+  transition: transform 150ms ease-out;
+}
+
+.pick check:checked {
+  transform: scale(1);
+}
+
+.job-row {
+  padding: 10px 0;
+  border-bottom: 1px solid @yadr_hairline;
+}
+
+.pick-row:hover .pick,
+.selecting .pick,
+.pick:checked,
+.pick:focus-visible {
+  opacity: 1;
+}
+
+.toolbar {
+  background-color: @yadr_polycarb;
+  padding: 8px 0;
+  border-bottom: 1px solid @yadr_hairline;
+}
+
+.detail-panel {
+  background-color: @yadr_pressed;
+  box-shadow: 0 0 24px alpha(#000000, 0.18);
+}
+
+.chapter.in-range {
+  background-color: alpha(@yadr_laser, 0.06);
+  box-shadow: inset 2px 0 0 @yadr_laser;
+}
+
+.range-bar {
+  background-color: @yadr_polycarb;
+  border-radius: 6px;
+  padding: 8px 12px;
+}
+
+.bar {
+  background-color: @yadr_pressed;
+  border-top: 1px solid @yadr_hairline;
+  padding: 12px 24px;
+}
+
+.job-name {
+  font-weight: 500;
+}
+
+progressbar.thin trough {
+  min-height: 3px;
+  background-color: alpha(@yadr_graphite, 0.2);
+}
+
+progressbar.thin progress {
+  min-height: 3px;
+  background-color: @yadr_laser;
+}

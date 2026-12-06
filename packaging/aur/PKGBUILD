@@ -2,12 +2,11 @@
 pkgname=yadr-git
 pkgver=r1.5efce60
 pkgrel=1
-pkgdesc='Yet another DVD ripper: a Python/GTK desktop app with a WebKit interface'
+pkgdesc='Yet another DVD ripper: a Python desktop app with a GTK4/libadwaita interface'
 url='https://github.com/VoxVoltera/yadr'
 arch=('any')
 license=('MIT')
-depends=(python python-gobject gtk3 webkit2gtk-4.1 ffmpeg mpv libdvdcss udisks2 util-linux xdg-utils)
-optdepends=('zenity: folder picker in --browser mode')
+depends=(python python-gobject python-cairo gtk4 libadwaita ffmpeg mpv libdvdcss udisks2 util-linux xdg-utils)
 makedepends=('git')
 provides=('yadr')
 conflicts=('yadr')
@@ -22,13 +21,10 @@ pkgver() {
 package() {
   cd "$srcdir/yadr"
 
-  # Python package tree (no __pycache__: only top-level .py files and ui/ files are copied)
-  install -d -m755 "$pkgdir/usr/lib/yadr/yadr/ui"
+  # Python package tree (no __pycache__: only the .py and .css files are copied)
+  install -d -m755 "$pkgdir/usr/lib/yadr/yadr/gui"
   local f
-  for f in yadr/*.py; do
-    install -m644 "$f" "$pkgdir/usr/lib/yadr/$f"
-  done
-  for f in yadr/ui/*; do
+  for f in yadr/*.py yadr/gui/*.py yadr/gui/*.css; do
     install -m644 "$f" "$pkgdir/usr/lib/yadr/$f"
   done
 

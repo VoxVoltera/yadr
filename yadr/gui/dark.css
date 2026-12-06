@@ -1,0 +1,9 @@
+/* Dark tokens (docs/spec.md section 5.4). Loaded above style.css while the window is dark. */
+@define-color yadr_polycarb #16181D;
+@define-color yadr_pressed #20232A;
+@define-color yadr_ink #E7E9ED;
+@define-color yadr_graphite #9BA1AE;
+@define-color yadr_hairline alpha(#9BA1AE, 0.25);
+@define-color yadr_laser #F0505C;
+@define-color yadr_laser_fill #D3172A;
+

@@ -15,6 +15,7 @@ htmlcov/
 # Tests
 tests/
 
-# AUR packaging: keep only the PKGBUILD
+# AUR packaging: keep only the PKGBUILD and .SRCINFO
 packaging/aur/*
 !packaging/aur/PKGBUILD
+!packaging/aur/.SRCINFO

@@ -2,7 +2,7 @@
 
 A desktop app that reads a DVD, collapses its mess of titles into **the movie** (with version, audio and subtitle choices) and **extras**, and lets the user **play** (mpv) or **export** (ffmpeg → MKV) any of them.
 
-Test disc: *Beauty and the Beast* 2002 bonus disc (PAL, 4:3, 74 titles). Its IFO files are in `tests/fixtures/beauty_beast_disc2/`. The real disc may be in the drive at `/dev/sr0`, but the drive is flaky (USB). Never depend on it for unit tests.
+Test disc: a commercial bonus disc (PAL, 4:3, 74 titles). Its IFO files and scan JSON live in the git-ignored `tests/fixtures/` (never commit or package them). The real disc may be in the drive at `/dev/sr0`, but the drive is flaky (USB). Never depend on it for unit tests.
 
 ## Stack (decided; do not change)
 
@@ -54,8 +54,8 @@ duration = sum of the playback times of the PGCs used by the title (the unique P
 ```json
 {
   "id": "sha1 hex of VIDEO_TS.IFO bytes + label, first 16 chars",
-  "label": "Beauty_and_the_Beast",
-  "title": "Beauty and the Beast",
+  "label": "Some_Disc_Label",
+  "title": "Some Disc Label",
   "standard": "PAL",
   "kind": "movie | bonus",
   "titleCount": 74,
@@ -79,7 +79,7 @@ duration = sum of the playback times of the PGCs used by the title (the unique P
 - Title 5 audio ids `["0x80","0x81"]` with languages English/Spanish; subs `["0x20","0x21"]`.
 - No title number appears in both `extras` (top level or nested) and `other`. Every title 1–74 appears somewhere (as a top-level extra, a part, an alias, or in other).
 - Collection-detection unit test on synthetic data, plus a movie/versions test on synthetic data (build fake title dicts; structure `disc.py` so the collapse step is a pure function over parsed titles).
-- Also write `tests/fixtures/beauty_beast_disc2.json` (the scan output) for UI development.
+- Also write a scan-output JSON next to the IFO fixture for UI development.
 
 ## 2. `yadr/app.py`: backend
 
@@ -136,7 +136,7 @@ Job: `{"id","title","name","quality","path","status":"queued|running|done|failed
 ### Layout (window ≥ 900 px wide)
 ```
 ┌────────────────────────────────────────────────────────────────────────┐
-│  ┌───────────────┐   Beauty and the Beast                     Eject    │
+│  ┌───────────────┐   Some Disc Label                          Eject    │
 │  │               │   Bonus disc, PAL. 74 titles on the disc, 31 shown. │
 │  │   DISC MAP    │                                                     │
 │  │   ~340 px     │   [Movie block, or the bonus-disc note]             │
@@ -167,7 +167,7 @@ Job: `{"id","title","name","quality","path","status":"queued|running|done|failed
   - error: "Couldn't read the disc: <msg>" + "Try again" (POST /api/scan).
 - **Load moment**: when a scan becomes `ready`, the rings draw outward from the hub once (stagger by radius, ~600 ms total). With `prefers-reduced-motion`, there's no rotation and no draw-in.
 - Accessibility: visible `:focus-visible` ring (2 px laser, 2 px offset) on everything focusable, all controls reachable by keyboard, rows have accessible names, the disc map is `aria-hidden` (the list carries the same info), contrast ≥ 4.5:1 for text.
-- JS: vanilla, no build, no external requests or CDNs. Read the token from `location.search` and send it as `X-YADR-Token`. Poll `/api/state` every 1 s, and re-render only what changed (don't rebuild the list while the user is typing a rename or has the sheet open). Without a token (opened as a file), or with `?mock=1`, load `../../tests/fixtures/beauty_beast_disc2.json` as a ready disc, so the UI can be developed without the backend.
+- JS: vanilla, no build, no external requests or CDNs. Read the token from `location.search` and send it as `X-YADR-Token`. Poll `/api/state` every 1 s, and re-render only what changed (don't rebuild the list while the user is typing a rename or has the sheet open). Without a token (opened as a file), or with `?mock=1`, load the fixture JSON as a ready disc, so the UI can be developed without the backend.
 
 ## 4. Version 2: richer UI (live disc, detail panel, batch controls, motion)
 
@@ -234,7 +234,7 @@ Requested by the user: the web UI in a WebKit window used 300–500 MB of RAM. R
   yadr/gui/         the GTK4/libadwaita UI (split into modules as it makes sense, e.g. window.py, discmap.py, rows.py, panel.py, export.py, style.css)
   yadr/__main__.py  -> app.main()
   ```
-- Target: resident memory under 120 MB after the mock disc has loaded (`python3 -m yadr --mock`, measured from `/proc/<pid>/status` VmRSS).
+- Target: resident memory under 120 MB after the mock disc has loaded (`python3 -m yadr --mock FIXTURE.json`, measured from `/proc/<pid>/status` VmRSS).
 
 ### 5.2 Backend interface (app.py)
 The UI calls `App` methods directly instead of HTTP. Keep every validation rule from sections 2 and 4.2 (they now raise `ApiError(msg)`; the HTTP status code goes away).
@@ -242,28 +242,29 @@ The UI calls `App` methods directly instead of HTTP. Keep every validation rule 
 - `rescan()`, `eject()`, `chapter_thumbs(title)`, `play(title, audio=None, sub=None, chapter=None)`, `export(title, quality, audio, subs, folder, filename, chapters=None) -> job dict`, `rename(title, name) -> names dict`, `cancel_job(id)`, `reveal_job(id)`, `thumb_path(disc_id, title, chapter=None) -> str | None` (the cached file if it exists), `shutdown()`.
 - Calls that run a subprocess or can wait (eject, play, reveal) must not block the GTK main thread: the UI runs them in a worker thread and delivers the result or error back with `GLib.idle_add`. Errors are shown as an `Adw.Toast`.
 - **Settings**: `~/.config/yadr/settings.json`, `{"theme": "system" | "light" | "dark"}` (default `system`), written atomically like `names.json`. Load/save helpers live in app.py.
-- `main()`: `python3 -m yadr [--mock | --mock=movie]`. It creates `App` (or `MockApp`), starts the watcher and thumbnail threads (real App only), runs the `Adw.Application`, and calls `shutdown()` on exit (stop mpv/ffmpeg, delete `.part` files). SIGINT/SIGTERM quit cleanly through `GLib.unix_signal_add`. Application id: `io.github.voxvoltera.yadr`.
+- `main()`: `python3 -m yadr [--mock FIXTURE.json [--movie]]`. It creates `App` (or `MockApp`), starts the watcher and thumbnail threads (real App only), runs the `Adw.Application`, and calls `shutdown()` on exit (stop mpv/ffmpeg, delete `.part` files). SIGINT/SIGTERM quit cleanly through `GLib.unix_signal_add`. Application id: `io.github.voxvoltera.yadr`.
 - The folder picker moves to the UI: `Gtk.FileDialog.select_folder`.
 
 ### 5.3 Mock mode (yadr/mock.py)
-Replaces section 4.7. `--mock` loads `tests/fixtures/beauty_beast_disc2.json` as a ready disc; `--mock=movie` wraps it into a synthetic movie disc (a long main title plus one version) so the movie block can be checked. Synthetic `chapterTimes` (even spacing) for items that lack them. `play` only sets `playing`. `export` creates jobs whose progress advances over about 20 s, one running at a time (a job named `fail` fails at 30 %). `rename` is in memory. Chapter thumbs and thumbs don't exist (placeholders show). `rescan` goes to `scanning` for 1.2 s and back.
+Replaces section 4.7. Dev only. `--mock FIXTURE.json` loads a scanned disc JSON (the git-ignored fixture) as a ready disc; adding `--movie` wraps it into a synthetic movie disc (a long main title plus one version) so the movie block can be checked. Synthetic `chapterTimes` (even spacing) for items that lack them. `play` only sets `playing`. `export` creates jobs whose progress advances over about 20 s, one running at a time (a job named `fail` fails at 30 %). `rename` is in memory. Chapter thumbs and thumbs don't exist (placeholders show). `rescan` goes to `scanning` for 1.2 s and back.
 
 ### 5.4 Theme and tokens
 - `Adw.StyleManager` color scheme follows the setting: `DEFAULT` (follow system), `FORCE_LIGHT`, `FORCE_DARK`. The header bar has a menu button with a "Theme" radio section: "Follow system", "Light", "Dark". Changing it applies at once and is saved.
 - One `Gtk.CssProvider` (`yadr/gui/style.css`) holds the tokens as `@define-color`, with a dark variant applied when `Adw.StyleManager.get_dark()` is true (load a second provider or swap a style class on the window; follow `notify::dark`).
-- Light tokens: as in section 3. Dark tokens: `polycarb #16181D`, `pressed #20232A`, `ink #E7E9ED`, `graphite #9BA1AE`, hairlines graphite at 25 %. Laser accents in dark (focus rings, progress lines, map highlight, laser dot) use `#F0505C`; laser-filled buttons keep `#D3172A` with white text in both themes (contrast ≥ 4.5:1). The disc's data-side gradient keeps its hues in dark but is drawn at about 80 % opacity, and the unwritten outer band and hub stay lighter than the data side.
+- Light tokens: as in section 3. Dark tokens: `polycarb #16181D`, `pressed #20232A`, `ink #E7E9ED`, `graphite #9BA1AE`, hairlines graphite at 25 %. Laser accents in dark (focus rings, progress lines, map highlight, laser dot) use `#F0505C`; laser-filled buttons keep `#D3172A` with white text in both themes (contrast ≥ 4.5:1). The disc's data-side gradient keeps its hues in dark at full opacity (80 % looked washed out), and the unwritten outer band and hub stay lighter than the data side.
 - Fonts, sizes, sentence case and the "no all-caps, no eyebrows, no middle-dot strings, no arrows, no emoji" rules from section 3 still hold (GTK CSS `font-family` / `font-weight` / `font-size`, `font-features: "tnum"` for durations and sizes).
 
 ### 5.5 Widgets (mapping from the web UI)
 - Window: `Adw.ApplicationWindow` titled "YADR", 1180×780 default, min 900×600, with an `Adw.ToastOverlay`. Header: disc title (34 px, Archivo SemiExpanded 800) and subtitle line, Eject button, theme menu.
 - Disc column: a `Gtk.DrawingArea` (about 340 px, stays put while the content scrolls) drawn with cairo, plus the caption. The conic gradient is drawn as thin wedges (cairo has no conic gradient) and cached to a surface per size and theme. All map animations from sections 3 and 4.3 (scanning rotation, ring draw-in on ready, spin-up on Play, steady turning plus read progress and laser dot during export, coast down, 250 ms hover ripple, pinned rings for the open item) run from one `add_tick_callback` that is removed when nothing moves. Hover on the map: `Gtk.EventControllerMotion` → radius → item, highlight its row, and show a tooltip naming it. Hover/focus on a row highlights its rings.
-- Content column: `Gtk.ScrolledWindow`; the movie block, bonus-disc sentence, sticky toolbar, Extras list, collections, and "Menus, games and galleries (N)". Collections and the "other" section expand/collapse with `Gtk.Revealer` (slide down, 220 ms) and a rotating chevron. Build rows once per disc, then update thumbs, names, selection and job state in place.
+- Content column: `Gtk.ScrolledWindow`; the movie block, bonus-disc sentence, Extras list, collections, and "Menus, games and galleries (N)". Collections and the "other" section expand/collapse with `Gtk.Revealer` (slide down, 220 ms) and a rotating chevron. Build rows once per disc, then update thumbs, names, selection and job state in place.
 - Thumbnails: `Gtk.Picture` of the cached jpg (`Gdk.Texture.new_from_filename`), aspect-correct, with the pressed-tone placeholder and small title number until it exists; fade in over 150 ms (`Gtk.Revealer` crossfade or CSS opacity transition).
 - Inline rename: `Gtk.EditableLabel` (click or F2 to edit, Enter saves, Esc cancels) → `App.rename`.
 - Detail panel: a `Gtk.Revealer` (slide left, 220 ms in) in a `Gtk.Overlay` over the content column, 560 px, with all of section 4.4 (preview, meta, Play/Export, tracks, chapters with thumbs, range selection by click and shift-click/Shift+Enter, range bar). Esc and the close button close it, and focus returns to the row.
 - Export sheet: an `Adw.Dialog` (focus trap and Esc come with it) with every field of sections 3, 4.4 and 4.5: file name with static ".mkv", quality radio rows (`Gtk.CheckButton` groups), audio/subtitle checkboxes, folder entry plus "Choose…", Range line with "Whole video", batch mode ("Export N videos", language unions, file list, summary toast "Queued N exports").
-- Toolbar (search, length chips as `Gtk.ToggleButton`s in a group, sort dropdown), flat vs nested list, empty result with "Clear filters".
+- Toolbar fixed at the top of the content column, outside the scroller (it filters the movie items too, so it sits above the movie block) (search, length chips as `Gtk.ToggleButton`s in a group, sort dropdown), flat vs nested list, empty result with "Clear filters".
 - Checkboxes (`Gtk.CheckButton`, collections show the inconsistent state), selection bar and job bar as `Gtk.Revealer`s sliding up from the bottom. Job rows: name, thin progress line (`Gtk.ProgressBar` styled laser), percent, speed, time left, Cancel; Done: "Exported \"…\"" + "Show in folder"; Failed: "Export failed: …" + "Dismiss". Newest first, max 3 visible.
+- **Job list (replaces the bottom job bar, user request):** in the disc column, under the map caption, a list of every job except cancelled ones, newest first, separated by hairlines. Each entry has two lines: the title (job name), then a status line. Running: "Exporting, 62 %, 4.4×, 0:12 left" with the thin laser progress line under it. Queued: "Queued". Done: "Done". Failed: "Failed: <error>". A small right-aligned text button on the status line: Cancel (queued/running), Show in folder (done), Dismiss (failed; also on done, to clear it). The disc column scrolls if the list gets long; the map stays at the top. The selection bar stays at the bottom.
 - Play feedback: the Play button reads "Opening mpv" for about 1.5 s.
 - Status states (nodrive, nodisc, scanning, error + "Try again") as in section 3, with the dashed empty disc on the map.
 - Motion: GTK widget transitions where they exist (revealers, CSS `transition`), and `prefers-reduced-motion` becomes the GTK setting `gtk-enable-animations`: when it's off, the disc doesn't spin or draw in and everything changes instantly.

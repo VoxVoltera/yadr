@@ -643,13 +643,15 @@ class App:
 
 def main(argv=None):
     ap = argparse.ArgumentParser(prog="yadr", description="Rip and play DVDs.")
-    ap.add_argument("--mock", nargs="?", const="1", choices=("1", "movie"), metavar="VARIANT",
-                    help="use the fixture disc instead of a drive ('movie': a synthetic movie disc)")
+    ap.add_argument("--mock", metavar="FIXTURE.json", help="dev only: use a scanned disc JSON instead of a drive")
+    ap.add_argument("--movie", action="store_true", help="with --mock: wrap it into a synthetic movie disc")
     args = ap.parse_args(argv)
 
     if args.mock:
         from .mock import MockApp
-        app = MockApp(args.mock)
+        if not os.path.isfile(args.mock):
+            ap.exit(1, f"yadr: no such fixture: {args.mock}\n")
+        app = MockApp(args.mock, "movie" if args.movie else "1")
     else:
         app = App()
         threading.Thread(target=app.watch_loop, daemon=True).start()

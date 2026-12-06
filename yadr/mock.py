@@ -6,8 +6,6 @@ import time
 
 from .app import ApiError, Job, check_export, check_play, find_item
 
-FIXTURE = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                       "tests", "fixtures", "beauty_beast_disc2.json")
 JOB_SECONDS = 20    # wall-clock length of a fake export
 SCAN_SECONDS = 1.2  # how long a rescan shows "scanning"
 
@@ -37,8 +35,8 @@ def movie_disc(d):
 class MockApp:
     """Same public interface as app.App, driven by the fixture disc and fake jobs."""
 
-    def __init__(self, variant="1"):
-        with open(FIXTURE) as f:
+    def __init__(self, fixture, variant="1"):
+        with open(fixture) as f:
             self.disc = json.load(f)
         if variant == "movie":
             movie_disc(self.disc)
